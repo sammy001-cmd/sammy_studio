@@ -1,625 +1,2058 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Samuel Oladipupo · Data Scientist & Developer</title>
-  <meta name="description" content="Oladipupo Samuel — Data Scientist, ML Engineer, Web Developer & Graphics Designer based in Nigeria." />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Samuel Oladipupo · Data Scientist & Developer</title>
+    <meta
+      name="description"
+      content="Oladipupo Samuel — Data Scientist, ML Engineer, Web Developer & Graphics Designer based in Nigeria."
+    />
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
 
-  <!-- Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  <link rel="shortcut icon" href="./images/1.png" type="image/x-icon">
+    <!-- Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="shortcut icon" href="./images/1.png" type="image/x-icon" />
 
-  <!-- Three.js r128 -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Three.js r128 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
-  <!-- GSAP + ScrollTrigger -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-
-  <!-- ═══════════════════════════════════════
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ═══════════════════════════════════════
        LOADER
   ═══════════════════════════════════════ -->
-  <div id="loader" class="loader">
-    <div class="loader-content">
-      <div class="loader-logo">SAMMY<span class="c-accent">.</span></div>
-      <div class="loader-bar-wrap">
-        <div class="loader-bar" id="loaderBar"></div>
+    <div id="loader" class="loader">
+      <div class="loader-content">
+        <div class="loader-logo">SAMMY<span class="c-accent">.</span></div>
+        <div class="loader-bar-wrap">
+          <div class="loader-bar" id="loaderBar"></div>
+        </div>
+        <p class="loader-label" id="loaderLabel">
+          Initialising 3D Scene<span class="ellipsis">...</span>
+        </p>
       </div>
-      <p class="loader-label" id="loaderLabel">Initialising 3D Scene<span class="ellipsis">...</span></p>
     </div>
-  </div>
 
-  <!-- ═══════════════════════════════════════
+    <!-- ═══════════════════════════════════════
        CURSOR
   ═══════════════════════════════════════ -->
-  <div id="cursorDot" class="cursor-dot"></div>
-  <div id="cursorRing" class="cursor-ring"></div>
+    <div id="cursorDot" class="cursor-dot"></div>
+    <div id="cursorRing" class="cursor-ring"></div>
 
-  <!-- ═══════════════════════════════════════
+    <!-- ═══════════════════════════════════════
        PERSISTENT 3D CANVAS (full-page world)
   ═══════════════════════════════════════ -->
-  <canvas id="worldCanvas"></canvas>
+    <canvas id="worldCanvas"></canvas>
 
-  <!-- ═══════════════════════════════════════
+    <!-- ═══════════════════════════════════════
        NAVIGATION
   ═══════════════════════════════════════ -->
-  <header id="navBar" class="nav-bar">
-    <div class="nav-inner">
-      <!-- <a href="#home" class="nav-logo">S<span class="c-accent">.</span></a> -->
-       <img style="width: 50px; height: 50px;" src="./images/1.png" alt="">
-      <nav class="nav-links" id="navLinks">
-        <a href="#home"     class="nav-link active" data-section="home">Home</a>
-        <a href="#about"    class="nav-link" data-section="about">About</a>
-        <a href="#skills"   class="nav-link" data-section="skills">Skills</a>
-        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
-        <a href="#contact"  class="nav-link" data-section="contact">Contact</a>
-      </nav>
-      <button class="nav-burger" id="navBurger" aria-label="Toggle menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
+    <header id="navBar" class="nav-bar">
+      <div class="nav-inner">
+        <!-- <a href="#home" class="nav-logo">S<span class="c-accent">.</span></a> -->
+        <img style="width: 50px; height: 50px" src="./images/1.png" alt="" />
+        <nav class="nav-links" id="navLinks">
+          <a href="#home" class="nav-link active" data-section="home">Home</a>
+          <a href="#about" class="nav-link" data-section="about">About</a>
+          <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+          <a href="#projects" class="nav-link" data-section="projects"
+            >Projects</a
+          >
+          <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+        </nav>
+        <button class="nav-burger" id="navBurger" aria-label="Toggle menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
 
-  <!-- ═══════════════════════════════════════
+    <!-- ═══════════════════════════════════════
        MAIN CONTENT OVERLAY
   ═══════════════════════════════════════ -->
-  <main id="mainContent">
-
-    <!-- ── HERO ─────────────────────────── -->
-    <section id="home" class="section section-hero">
-      <div class="hero-content" id="heroContent">
-        <div class="hero-eyebrow">
-          <span class="eyebrow-dot"></span>
-          <span>Available for hire · Nigeria 🇳🇬</span>
-        </div>
-        <h1 class="hero-name" id="heroName">
-          <span class="hero-name-first">Oladipupo</span>
-          <span class="hero-name-last">Samuel<span class="c-accent">.</span></span>
-        </h1>
-        <div class="hero-roles" id="heroRoles">
-          <span class="role-item active">Data Scientist</span>
-          <span class="role-sep">/</span>
-          <span class="role-item">ML Engineer</span>
-          <span class="role-sep">/</span>
-          <span class="role-item">Web Developer</span>
-          <span class="role-sep">/</span>
-          <span class="role-item">Graphics Designer</span>
-        </div>
-        <p class="hero-tagline" id="heroTagline">
-          I transform raw data into intelligence,<br>
-          build systems that learn, and craft digital<br>
-          experiences that leave a mark.
-        </p>
-        <div class="hero-actions" id="heroActions">
-          <a href="#projects" class="btn btn-primary">
-            <span>Explore Work</span>
-            <i class="fas fa-arrow-right"></i>
-          </a>
-          <a href="#contact" class="btn btn-ghost">Hire Me</a>
-        </div>
-        <div class="hero-metrics" id="heroMetrics">
-          <div class="metric">
-            <span class="metric-val" data-target="10">0</span><span class="metric-plus">+</span>
-            <span class="metric-name">Projects</span>
+    <main id="mainContent">
+      <!-- ── HERO ─────────────────────────── -->
+      <section id="home" class="section section-hero">
+        <div class="hero-content" id="heroContent">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>Available for hire · Nigeria 🇳🇬</span>
           </div>
-          <div class="metric-divider"></div>
-          <div class="metric">
-            <span class="metric-val" data-target="8">0</span><span class="metric-plus">+</span>
-            <span class="metric-name">Technologies</span>
+          <h1 class="hero-name" id="heroName">
+            <span class="hero-name-first">Oladipupo</span>
+            <span class="hero-name-last"
+              >Samuel<span class="c-accent">.</span></span
+            >
+          </h1>
+          <div class="hero-roles" id="heroRoles">
+            <span class="role-item active">Data Scientist</span>
+            <span class="role-sep">/</span>
+            <span class="role-item">ML Engineer</span>
+            <span class="role-sep">/</span>
+            <span class="role-item">Web Developer</span>
+            <span class="role-sep">/</span>
+            <span class="role-item">Graphics Designer</span>
           </div>
-          <div class="metric-divider"></div>
-          <div class="metric">
-            <span class="metric-val" data-target="2">0</span><span class="metric-plus">+</span>
-            <span class="metric-name">Years</span>
+          <p class="hero-tagline" id="heroTagline">
+            I transform raw data into intelligence,<br />
+            build systems that learn, and craft digital<br />
+            experiences that leave a mark.
+          </p>
+          <div class="hero-actions" id="heroActions">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Work</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
+            <a href="#contact" class="btn btn-ghost">Hire Me</a>
           </div>
-        </div>
-      </div>
-      <div class="hero-scroll-hint">
-        <div class="scroll-mouse">
-          <div class="scroll-wheel"></div>
-        </div>
-        <span>Scroll to explore</span>
-      </div>
-    </section>
-
-    <!-- ── ABOUT ─────────────────────────── -->
-    <section id="about" class="section section-about">
-      <div class="section-container">
-        <div class="section-tag">01 · About</div>
-        <div class="about-grid">
-
-          <div class="about-text-col">
-            <h2 class="section-heading">
-              Where Data Meets<br><span class="c-accent">Design</span>
-            </h2>
-            <p class="body-copy">
-              I'm Oladipupo Samuel, a Data Science student at <strong>SQI College of ICT</strong>.
-              My work lives at the intersection of analytical depth and creative execution —
-              from training neural networks to shipping full-stack web apps and creating
-              brand identities that command attention.
-            </p>
-            <p class="body-copy">
-              I believe the best technology is both powerful and beautiful. Every model I build,
-              every dashboard I design, every line of code I write carries that intention.
-            </p>
-            <div class="about-pills">
-              <span>Python</span><span>Machine Learning</span><span>Deep Learning</span>
-              <span>Power BI</span><span>Django</span><span>Data Analysis</span>
-              <span>Web Scraping</span><span>Graphics Design</span>
+          <div class="hero-metrics" id="heroMetrics">
+            <div class="metric">
+              <span class="metric-val" data-target="18">0</span
+              ><span class="metric-plus">+</span>
+              <span class="metric-name">Projects</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric">
+              <span class="metric-val" data-target="8">0</span
+              ><span class="metric-plus">+</span>
+              <span class="metric-name">Technologies</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric">
+              <span class="metric-val" data-target="2">0</span
+              ><span class="metric-plus">+</span>
+              <span class="metric-name">Years</span>
             </div>
           </div>
+        </div>
+        <div class="hero-scroll-hint">
+          <div class="scroll-mouse">
+            <div class="scroll-wheel"></div>
+          </div>
+          <span>Scroll to explore</span>
+        </div>
+      </section>
 
-          <div class="about-cards-col">
-            <!-- Glass card 1 -->
-            <div class="glass-card gc-profile" id="gcProfile">
-              <div class="gc-avatar">
-                <img src="./images/f96f8b2c-6559-4085-b2ee-2a47560fdb92.jpg" alt="Samuel Oladipupo"
-                     onerror="this.style.display='none';document.getElementById('gcAvatarFallback').style.display='flex'">
-                <div class="gc-avatar-fallback" id="gcAvatarFallback">
-                  <i class="fas fa-user"></i>
+      <!-- ── ABOUT ─────────────────────────── -->
+      <section id="about" class="section section-about">
+        <div class="section-container">
+          <div class="section-tag">01 · About</div>
+          <div class="about-grid">
+            <div class="about-text-col">
+              <h2 class="section-heading">
+                Where Data Meets<br /><span class="c-accent">Design</span>
+              </h2>
+              <p class="body-copy">
+                I'm Oladipupo Samuel, a Data Science student at
+                <strong>SQI College of ICT</strong>. My work lives at the
+                intersection of analytical depth and creative execution, from
+                training neural networks to shipping full-stack web apps and
+                creating brand identities that command attention.
+              </p>
+              <p class="body-copy">
+                I believe the best technology is both powerful and beautiful.
+                Every model I build, every dashboard I design, every line of
+                code I write carries that intention.
+              </p>
+              <div class="about-pills">
+                <span>Python</span><span>Machine Learning</span
+                ><span>Deep Learning</span> <span>Power BI</span
+                ><span>Django</span><span>Data Analysis</span>
+                <span>Web Scraping</span><span>Graphics Design</span>
+              </div>
+            </div>
+
+            <div class="about-cards-col">
+              <!-- Glass card 1 -->
+              <div class="glass-card gc-profile" id="gcProfile">
+                <div class="gc-avatar">
+                  <img
+                    src="./images/f96f8b2c-6559-4085-b2ee-2a47560fdb92.jpg"
+                    alt="Samuel Oladipupo"
+                    onerror="
+                      this.style.display = 'none';
+                      document.getElementById(
+                        'gcAvatarFallback',
+                      ).style.display = 'flex';
+                    "
+                  />
+                  <div class="gc-avatar-fallback" id="gcAvatarFallback">
+                    <i class="fas fa-user"></i>
+                  </div>
+                  <div class="gc-status-dot"></div>
                 </div>
-                <div class="gc-status-dot"></div>
-              </div>
-              <div class="gc-info">
-                <p class="gc-name">Oladipupo Samuel</p>
-                <p class="gc-title">Data Scientist · Developer</p>
-                <p class="gc-school">SQI College of ICT</p>
-              </div>
-            </div>
-            <!-- Glass card 2 -->
-            <div class="glass-card gc-highlights" id="gcHighlights">
-              <h4 class="gc-heading">Key Highlights</h4>
-              <ul class="gc-list">
-                <li><i class="fas fa-brain"></i> ML & Deep Learning models (TF, Keras, Sklearn)</li>
-                <li><i class="fas fa-chart-pie"></i> Power BI dashboards with DAX formulas</li>
-                <li><i class="fas fa-spider"></i> Web scraping automation pipelines</li>
-                <li><i class="fas fa-code"></i> Full-stack Django / Flask applications</li>
-                <li><i class="fas fa-palette"></i> Brand & graphics design</li>
-              </ul>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ── SKILLS ────────────────────────── -->
-    <section id="skills" class="section section-skills">
-      <div class="section-container">
-        <div class="section-tag">02 · Skills</div>
-        <h2 class="section-heading">Tech <span class="c-accent">Arsenal</span></h2>
-
-        <div class="skills-orbs-wrapper" id="skillsOrbs">
-          <!-- Orbs injected by JS for clean data-driven rendering -->
-        </div>
-
-        <div class="skills-bars-grid">
-          <!-- Data Science -->
-          <div class="skills-column reveal-item">
-            <h3 class="skills-col-title"><i class="fas fa-robot"></i> Data Science & AI</h3>
-            <div class="skill-row"><span>Python</span><div class="bar"><div class="bar-fill" data-w="92"></div></div><span class="pct">92%</span></div>
-            <div class="skill-row"><span>Machine Learning</span><div class="bar"><div class="bar-fill" data-w="85"></div></div><span class="pct">85%</span></div>
-            <div class="skill-row"><span>Deep Learning</span><div class="bar"><div class="bar-fill" data-w="78"></div></div><span class="pct">78%</span></div>
-            <div class="skill-row"><span>Pandas & NumPy</span><div class="bar"><div class="bar-fill" data-w="90"></div></div><span class="pct">90%</span></div>
-            <div class="skill-row"><span>Power BI</span><div class="bar"><div class="bar-fill" data-w="82"></div></div><span class="pct">82%</span></div>
-            <div class="skill-row"><span>Web Scraping</span><div class="bar"><div class="bar-fill" data-w="80"></div></div><span class="pct">80%</span></div>
-          </div>
-          <!-- Web Dev -->
-          <div class="skills-column reveal-item">
-            <h3 class="skills-col-title"><i class="fas fa-laptop-code"></i> Web Development</h3>
-            <div class="skill-row"><span>HTML & CSS</span><div class="bar"><div class="bar-fill" data-w="93"></div></div><span class="pct">93%</span></div>
-            <div class="skill-row"><span>Django</span><div class="bar"><div class="bar-fill" data-w="85"></div></div><span class="pct">85%</span></div>
-            <div class="skill-row"><span>Flask</span><div class="bar"><div class="bar-fill" data-w="80"></div></div><span class="pct">80%</span></div>
-            <div class="skill-row"><span>Bootstrap</span><div class="bar"><div class="bar-fill" data-w="88"></div></div><span class="pct">88%</span></div>
-            <div class="skill-row"><span>REST APIs</span><div class="bar"><div class="bar-fill" data-w="76"></div></div><span class="pct">76%</span></div>
-            <div class="skill-row"><span>JavaScript</span><div class="bar"><div class="bar-fill" data-w="72"></div></div><span class="pct">72%</span></div>
-          </div>
-          <!-- Databases & Design -->
-          <div class="skills-column reveal-item">
-            <h3 class="skills-col-title"><i class="fas fa-database"></i> Data & Design</h3>
-            <div class="skill-row"><span>MySQL</span><div class="bar"><div class="bar-fill" data-w="84"></div></div><span class="pct">84%</span></div>
-            <div class="skill-row"><span>MongoDB</span><div class="bar"><div class="bar-fill" data-w="75"></div></div><span class="pct">75%</span></div>
-            <div class="skill-row"><span>Matplotlib/Seaborn</span><div class="bar"><div class="bar-fill" data-w="82"></div></div><span class="pct">82%</span></div>
-            <div class="skill-row"><span>Graphics Design</span><div class="bar"><div class="bar-fill" data-w="87"></div></div><span class="pct">87%</span></div>
-            <div class="skill-row"><span>TensorFlow/Keras</span><div class="bar"><div class="bar-fill" data-w="78"></div></div><span class="pct">78%</span></div>
-            <div class="skill-row"><span>Scikit-learn</span><div class="bar"><div class="bar-fill" data-w="85"></div></div><span class="pct">85%</span></div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ── PROJECTS ──────────────────────── -->
-    <section id="projects" class="section section-projects">
-      <div class="section-container">
-        <div class="section-tag">03 · Projects</div>
-        <h2 class="section-heading">Featured <span class="c-accent">Work</span></h2>
-
-        <!-- Filter -->
-        <div class="project-filters" id="projectFilters">
-          <button class="filter-pill active" data-filter="all">All</button>
-          <button class="filter-pill" data-filter="data">Data / ML</button>
-          <button class="filter-pill" data-filter="web">Web Dev</button>
-          <button class="filter-pill" data-filter="design">Design</button>
-        </div>
-
-        <!-- Projects grid -->
-        <div class="projects-grid" id="projectsGrid">
-
-          <article class="project-card reveal-item" data-cat="web">
-            <div class="pc-thumb">
-              <img src="./images/josh_fabrics.png" alt="Josh Tech Fabrics"
-                   onerror="this.parentElement.classList.add('thumb-empty')">
-              <div class="pc-overlay">
-                <a href="https://sammy001md.pythonanywhere.com/" target="_blank" rel="noopener" class="pc-btn">
-                  <i class="fas fa-external-link-alt"></i> Live Site
-                </a>
-              </div>
-              <div class="pc-tag-badge">Django</div>
-            </div>
-            <div class="pc-body">
-              <h4>Josh Tech Fabrics</h4>
-              <p>Full-featured eCommerce platform — category pages, admin product uploads, cart system, and order management.</p>
-              <div class="pc-tech"><span>Django</span><span>Python</span><span>HTML/CSS</span><span>JS</span></div>
-            </div>
-          </article>
-
-          <article class="project-card reveal-item" data-cat="web">
-            <div class="pc-thumb">
-              <img src="./images/adix.png" alt="Adix Collection"
-                   onerror="this.parentElement.classList.add('thumb-empty')">
-              <div class="pc-overlay">
-                <a href="https://adix-website.vercel.app/" target="_blank" rel="noopener" class="pc-btn">
-                  <i class="fas fa-external-link-alt"></i> Live Site
-                </a>
-              </div>
-              <div class="pc-tag-badge">Bootstrap</div>
-            </div>
-            <div class="pc-body">
-              <h4>Adix Collection</h4>
-              <p>Fashion eCommerce storefront — clothing, accessories, bags, perfumes with elegant responsive UI.</p>
-              <div class="pc-tech"><span>HTML</span><span>CSS</span><span>Bootstrap</span></div>
-            </div>
-          </article>
-
-
-          <article class="project-card reveal-item " data-cat="web">
-            <div class="pc-thumb ">
-              <img src="./images/caffe_in.png" alt="">
-              <div class="pc-overlay">
-                <a href="https://caffe-in.vercel.app/" target="_blank" rel="noopener" class="pc-btn">
-                  <i class="fas fa-external-link-alt"></i> Live Site
-                </a>
-              </div>
-              <div class="pc-tag-badge">Web App</div>
-            </div>
-            <div class="pc-body">
-              <h4>caffe-in</h4>
-              <p>Cafe-themed web app with hydration warning fixes and clean deployment.</p>
-              <div class="pc-tech"><span>Frontend</span><span>Vercel</span><span>Web App</span></div>
-            </div>
-          </article>
-
-          <article class="project-card reveal-item" data-cat="data">
-            <div class="pc-thumb thumb-empty thumb-data">
-              <div class="data-viz-art">
-                <i class="fas fa-chart-pie"></i>
-                <div class="dviz-bars">
-                  <div style="--h:65%"></div><div style="--h:88%"></div>
-                  <div style="--h:50%"></div><div style="--h:75%"></div><div style="--h:92%"></div>
+                <div class="gc-info">
+                  <p class="gc-name">Oladipupo Samuel</p>
+                  <p class="gc-title">Data Scientist · Developer</p>
+                  <p class="gc-school">SQI College of ICT</p>
                 </div>
               </div>
-              <div class="pc-overlay">
-                <span class="pc-btn"><i class="fas fa-database"></i> Backend Project</span>
+              <!-- Glass card 2 -->
+              <div class="glass-card gc-highlights" id="gcHighlights">
+                <h4 class="gc-heading">Key Highlights</h4>
+                <ul class="gc-list">
+                  <li>
+                    <i class="fas fa-brain"></i> ML & Deep Learning models (TF,
+                    Keras, Sklearn)
+                  </li>
+                  <li>
+                    <i class="fas fa-chart-pie"></i> Power BI dashboards with
+                    DAX formulas
+                  </li>
+                  <li>
+                    <i class="fas fa-spider"></i> Web scraping automation
+                    pipelines
+                  </li>
+                  <li>
+                    <i class="fas fa-code"></i> Full-stack Django / Flask
+                    applications
+                  </li>
+                  <li>
+                    <i class="fas fa-palette"></i> Brand & graphics design
+                  </li>
+                </ul>
               </div>
-              <div class="pc-tag-badge">Flask</div>
             </div>
-            <div class="pc-body">
-              <h4>Cooperative Management System</h4>
-              <p>Full-stack platform managing members, loans, savings, repayments — admin dashboard with data analytics.</p>
-              <div class="pc-tech"><span>Flask</span><span>MySQL</span><span>Python</span><span>HTML</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── SKILLS ────────────────────────── -->
+      <section id="skills" class="section section-skills">
+        <div class="section-container">
+          <div class="section-tag">02 · Skills</div>
+          <h2 class="section-heading">
+            Tech <span class="c-accent">Arsenal</span>
+          </h2>
+
+          <div class="skills-orbs-wrapper" id="skillsOrbs">
+            <!-- Orbs injected by JS for clean data-driven rendering -->
+          </div>
+
+          <div class="skills-bars-grid">
+            <!-- Data Science -->
+            <div class="skills-column reveal-item">
+              <h3 class="skills-col-title">
+                <i class="fas fa-robot"></i> Data Science & AI
+              </h3>
+              <div class="skill-row">
+                <span>Python</span>
+                <div class="bar"><div class="bar-fill" data-w="92"></div></div>
+                <span class="pct">92%</span>
+              </div>
+              <div class="skill-row">
+                <span>Machine Learning</span>
+                <div class="bar"><div class="bar-fill" data-w="85"></div></div>
+                <span class="pct">85%</span>
+              </div>
+              <div class="skill-row">
+                <span>Deep Learning</span>
+                <div class="bar"><div class="bar-fill" data-w="78"></div></div>
+                <span class="pct">78%</span>
+              </div>
+              <div class="skill-row">
+                <span>Pandas & NumPy</span>
+                <div class="bar"><div class="bar-fill" data-w="90"></div></div>
+                <span class="pct">90%</span>
+              </div>
+              <div class="skill-row">
+                <span>Power BI</span>
+                <div class="bar"><div class="bar-fill" data-w="82"></div></div>
+                <span class="pct">82%</span>
+              </div>
+              <div class="skill-row">
+                <span>Web Scraping</span>
+                <div class="bar"><div class="bar-fill" data-w="80"></div></div>
+                <span class="pct">80%</span>
+              </div>
             </div>
-          </article>
+            <!-- Web Dev -->
+            <div class="skills-column reveal-item">
+              <h3 class="skills-col-title">
+                <i class="fas fa-laptop-code"></i> Web Development
+              </h3>
+              <div class="skill-row">
+                <span>HTML & CSS</span>
+                <div class="bar"><div class="bar-fill" data-w="93"></div></div>
+                <span class="pct">93%</span>
+              </div>
+              <div class="skill-row">
+                <span>Django</span>
+                <div class="bar"><div class="bar-fill" data-w="85"></div></div>
+                <span class="pct">85%</span>
+              </div>
+              <div class="skill-row">
+                <span>Flask</span>
+                <div class="bar"><div class="bar-fill" data-w="80"></div></div>
+                <span class="pct">80%</span>
+              </div>
+              <div class="skill-row">
+                <span>Bootstrap</span>
+                <div class="bar"><div class="bar-fill" data-w="88"></div></div>
+                <span class="pct">88%</span>
+              </div>
+              <div class="skill-row">
+                <span>REST APIs</span>
+                <div class="bar"><div class="bar-fill" data-w="76"></div></div>
+                <span class="pct">76%</span>
+              </div>
+              <div class="skill-row">
+                <span>JavaScript</span>
+                <div class="bar"><div class="bar-fill" data-w="72"></div></div>
+                <span class="pct">72%</span>
+              </div>
+            </div>
+            <!-- Databases & Design -->
+            <div class="skills-column reveal-item">
+              <h3 class="skills-col-title">
+                <i class="fas fa-database"></i> Data & Design
+              </h3>
+              <div class="skill-row">
+                <span>MySQL</span>
+                <div class="bar"><div class="bar-fill" data-w="84"></div></div>
+                <span class="pct">84%</span>
+              </div>
+              <div class="skill-row">
+                <span>MongoDB</span>
+                <div class="bar"><div class="bar-fill" data-w="75"></div></div>
+                <span class="pct">75%</span>
+              </div>
+              <div class="skill-row">
+                <span>Matplotlib/Seaborn</span>
+                <div class="bar"><div class="bar-fill" data-w="82"></div></div>
+                <span class="pct">82%</span>
+              </div>
+              <div class="skill-row">
+                <span>Graphics Design</span>
+                <div class="bar"><div class="bar-fill" data-w="87"></div></div>
+                <span class="pct">87%</span>
+              </div>
+              <div class="skill-row">
+                <span>TensorFlow/Keras</span>
+                <div class="bar"><div class="bar-fill" data-w="78"></div></div>
+                <span class="pct">78%</span>
+              </div>
+              <div class="skill-row">
+                <span>Scikit-learn</span>
+                <div class="bar"><div class="bar-fill" data-w="85"></div></div>
+                <span class="pct">85%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
+      <!-- ── PROJECTS ──────────────────────── -->
+      <section id="projects" class="section section-projects">
+        <div class="section-container">
+          <div class="section-tag">03 · Projects</div>
+          <h2 class="section-heading">
+            Featured <span class="c-accent">Work</span>
+          </h2>
 
+          <!-- Filter -->
+          <div class="project-filters" id="projectFilters">
+            <button class="filter-pill active" data-filter="all">All</button>
+            <button class="filter-pill" data-filter="data">Data / ML</button>
+            <button class="filter-pill" data-filter="web">Web Dev</button>
+            <button class="filter-pill" data-filter="design">Design</button>
+          </div>
+
+          <!-- Projects grid -->
+          <div class="projects-grid" id="projectsGrid">
+            <article class="project-card reveal-item" data-cat="data">
+              <div class="pc-thumb thumb-bi">
+                <img
+                  src="./images/mynaijadiet.png"
+                  alt="MyNaijaDiet"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <a
+                    href="https://mynaijadiet.onrender.com"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+                <div class="pc-tag-badge">Flagship · ML</div>
+              </div>
+              <div class="pc-body">
+                <h4>MyNaijaDiet</h4>
+                <p>
+                  A Nigerian meal recommendation system built on a
+                  culturally-accurate dataset of ~124 real Nigerian meal
+                  pairings (e.g. "Akara and Pap"). An ensemble of trained
+                  models was benchmarked — Random Forest, ANN, LSTM — with
+                  LightGBM selected at ~88% test accuracy for recommendations.
+                  Full-stack Django app with PostgreSQL, deployed live.
+                </p>
+                <div class="pc-tech">
+                  <span>Django</span><span>LightGBM</span
+                  ><span>PostgreSQL</span><span>Tailwind CSS</span
+                  ><span>Cloudinary</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-item" data-cat="data">
+              <div class="pc-thumb thumb-bi">
+                <img
+                  src="./images/sentiscope.png"
+                  alt="SentiScope AI"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <a
+                    href="https://sentiscope-ai.streamlit.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+                <div class="pc-tag-badge">Flagship · AI</div>
+              </div>
+              <div class="pc-body">
+                <h4>SentiScope AI</h4>
+                <p>
+                  A live news sentiment intelligence dashboard that analyzes
+                  breaking news in real time using Hugging Face Transformers.
+                  Built with an electric-teal "signal/pulse" design system —
+                  Space Grotesk type, animated SVG hero — to make raw model
+                  output feel like a live broadcast.
+                </p>
+                <div class="pc-tech">
+                  <span>Python</span><span>Hugging Face</span
+                  ><span>NLP</span><span>Transformers</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-item" data-cat="data">
+              <div class="pc-thumb thumb-bi">
+                <img
+                  src="./images/Cancer.png"
+                  alt="AI Cancer Diagnostic Tool"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <a
+                    href="https://ai-cancer-diagnostic.streamlit.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+                <div class="pc-tag-badge">ML · Healthcare</div>
+              </div>
+              <div class="pc-body">
+                <h4>AI Cancer Diagnostic Tool</h4>
+                <p>
+                  A machine learning classifier trained to flag cancer
+                  diagnostic indicators from clinical data, aimed at
+                  supporting — not replacing — early screening decisions.
+                </p>
+                <div class="pc-tech">
+                  <span>Python</span><span>Scikit-learn</span
+                  ><span>Machine Learning</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-item" data-cat="data">
+              <div class="pc-thumb thumb-bi">
+                <img
+                  src="./images/catoonify.png"
+                  alt="Cartoonify"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <a
+                    href="https://toonlab.streamlit.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+                <div class="pc-tag-badge">Computer Vision</div>
+              </div>
+              <div class="pc-body">
+                <h4>Cartoonify</h4>
+                <p>
+                  An image-processing tool that converts ordinary photos into
+                  stylized cartoon-effect images using edge detection and
+                  color quantization.
+                </p>
+                <div class="pc-tech">
+                  <span>Python</span><span>OpenCV</span
+                  ><span>Image Processing</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-item" data-cat="data">
+              <div class="pc-thumb thumb-bi">
+                <img
+                  src="./images/coffee_dashboard.png"
+                  alt="Coffee Report Data"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <a
+                    href="https://coffee-report-data.vercel.app"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+                <div class="pc-tag-badge">Data Report</div>
+              </div>
+              <div class="pc-body">
+                <h4>Coffee Report Data</h4>
+                <p>
+                  A coffee industry data report with cleaned datasets and
+                  interactive visual analytics for exploring sales and
+                  consumption trends.
+                </p>
+                <div class="pc-tech">
+                  <span>Data Analysis</span><span>Reporting</span
+                  ><span>Vercel</span>
+                </div>
+              </div>
+            </article>
 
             <article class="project-card reveal-item" data-cat="web">
-            <div class="pc-thumb thumb-bi">
-              <img src="./images/coffee_dashboard.png" alt="" onerror="this.parentElement.classList.add('thumb-empty')">
-              <div class="pc-overlay">
-                <a href="https://coffee-report-data.vercel.app" target="_blank" rel="noopener" class="pc-btn">
-                  <i class="fas fa-external-link-alt"></i> Live Site
-                </a>
+              <div class="pc-thumb">
+                <img src="./images/caffe_in.png" alt="" />
+                <div class="pc-overlay">
+                  <a
+                    href="https://caffe-in.vercel.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+                <div class="pc-tag-badge">Web App</div>
               </div>
-              <div class="pc-tag-badge">Data Report</div>
-            </div>
-            <div class="pc-body">
-              <h4>coffee-report-data</h4>
-              <p>My coffee data report project with visual analytics and reporting views.</p>
-              <div class="pc-tech"><span>Data Analysis</span><span>Reporting</span><span>Vercel</span></div>
-            </div>
-          </article>
-
-          <article class="project-card reveal-item" data-cat="web">
-            <div class="pc-thumb">
-              <img src="./images/samstack.png" alt="Samstack"
-                   onerror="this.parentElement.classList.add('thumb-empty')">
-              <div class="pc-overlay">
-                <a href="https://samstack.vercel.app/" target="_blank" rel="noopener" class="pc-btn">
-                  <i class="fas fa-external-link-alt"></i> Live Site
-                </a>
+              <div class="pc-body">
+                <h4>caffe-in</h4>
+                <p>
+                  Cafe-themed web app with hydration warning fixes and clean
+                  deployment.
+                </p>
+                <div class="pc-tech">
+                  <span>Frontend</span><span>Vercel</span><span>Web App</span>
+                </div>
               </div>
-              <div class="pc-tag-badge">Bootstrap</div>
-            </div>
-            <div class="pc-body">
-              <h4>Samstack</h4>
-              <p>Premium tech solutions landing page — responsive design, service showcase, contact integration.</p>
-              <div class="pc-tech"><span>HTML</span><span>CSS</span><span>Bootstrap</span><span>Formsubmit</span></div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Extra (toggle) -->
-                    <article class="project-card reveal-item extra-project" data-cat="web">
-            <div class="pc-thumb">
-              <img src="./images/equilibrium_massage.png" alt="">
-              <div class="pc-overlay">
-                <a href="https://equilibrium-massage.vercel.app/" target="_blank" rel="noopener" class="pc-btn">
-                  <i class="fas fa-external-link-alt"></i> Live Site
-                </a>
+            <article
+              class="project-card reveal-item"
+              data-cat="web"
+            >
+              <div class="pc-thumb">
+                <img src="./images/equilibrium_massage.png" alt="" />
+                <div class="pc-overlay">
+                  <a
+                    href="https://equilibrium-massage.vercel.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+                <div class="pc-tag-badge">Business Site</div>
               </div>
-              <div class="pc-tag-badge">Business Site</div>
-            </div>
-            <div class="pc-body">
-              <h4>equilibrium-massage</h4>
-              <p>Professional service website for Equilibrium Massage.</p>
-              <div class="pc-tech"><span>Frontend</span><span>Vercel</span><span>Business Website</span></div>
-            </div>
-          </article>
-
-          <article class="project-card reveal-item extra-project" data-cat="web">
-            <div class="pc-thumb">
-              <img src="./images/handyman.png" alt="">
-              <div class="pc-overlay">
-                <i class="fas fa-external-link-alt"></i> Live Site
-                <!-- <span class="pc-btn"><i class="fas fa-clock"></i> No Production Deployment</span> -->
+              <div class="pc-body">
+                <h4>equilibrium-massage</h4>
+                <p>Professional service website for Equilibrium Massage.</p>
+                <div class="pc-tech">
+                  <span>Frontend</span><span>Vercel</span
+                  ><span>Business Website</span>
+                </div>
               </div>
-              <div class="pc-tag-badge">v0 Prototype</div>
-            </div>
-            <div class="pc-body">
-              <h4>handyman-birmingham-website</h4>
-              <p>Prototype build for a handyman service website in Birmingham.</p>
-              <div class="pc-tech"><span>v0</span><span>Prototype</span><span>Web Design</span></div>
-            </div>
-          </article>
+            </article>
 
+            
 
-          <article class="project-card reveal-item extra-project" data-cat="web">
-            <div class="pc-thumb">
-              <img src="./images/i.png" alt="SLA Clone" onerror="this.parentElement.classList.add('thumb-empty')">
-              <div class="pc-overlay">
-                <a href="https://second-test-beta.vercel.app/" target="_blank" rel="noopener" class="pc-btn">
-                  <i class="fas fa-external-link-alt"></i> Live Site
-                </a>
+            
+
+            <article class="project-card reveal-item" data-cat="web">
+              <div class="pc-thumb thumb-bi">
+                <img
+                  src="./images/azers.png"
+                  alt="Azers Squad"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <a
+                    href="https://github.com/sammy001-cmd/AzErs_project"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fab fa-github"></i> View Code
+                  </a>
+                </div>
+                <div class="pc-tag-badge">Django</div>
               </div>
-            </div>
-            <div class="pc-body">
-              <h4>SLA Clone</h4>
-              <p>Responsive live coding test — She Leads Africa landing page clone.</p>
-              <div class="pc-tech"><span>HTML</span><span>CSS</span><span>Bootstrap</span></div>
-            </div>
-          </article>
-
-          <article class="project-card reveal-item extra-project" data-cat="web">
-            <div class="pc-thumb">
-              <img src="./images/nsche_quiz.png" alt="">
-              <div class="pc-overlay">
-                <a href="https://nschequiz.vercel.app" target="_blank" rel="noopener" class="pc-btn">
-                  <i class="fas fa-external-link-alt"></i> Live Site
-                </a>
+              <div class="pc-body">
+                <h4>Azers Squad</h4>
+                <p>
+                  A Django platform for Nigerian creative artists and brands —
+                  homepage mosaics pulled from a live database, paginated
+                  artist/brand listings, and a standalone admin dashboard with
+                  Chart.js analytics, light/dark mode, and a slide-out chat
+                  panel.
+                </p>
+                <div class="pc-tech">
+                  <span>Django</span><span>Chart.js</span
+                  ><span>Python</span><span>MySQL</span>
+                </div>
               </div>
-              <div class="pc-tag-badge">Web App</div>
-            </div>
-            <div class="pc-body">
-              <h4>nsche_quiz_2026</h4>
-              <p>Quiz platform deployment for the 2026 NSCHE edition.</p>
-              <div class="pc-tech"><span>JavaScript</span><span>Vercel</span><span>Quiz App</span></div>
-            </div>
-          </article>
+            </article>
 
-          <article class="project-card reveal-item extra-project" data-cat="web">
-            <div class="pc-thumb">
-              <img src="./images/j.png" alt="Jumia Clone" onerror="this.parentElement.classList.add('thumb-empty')">
-              <div class="pc-overlay">
-                <a href="https://my-jumia-website.vercel.app/" target="_blank" rel="noopener" class="pc-btn">
-                  <i class="fas fa-external-link-alt"></i> Live Site
-                </a>
+            <article class="project-card reveal-item" data-cat="web">
+              <div class="pc-thumb">
+                <img
+                  src="./images/josh_fabrics.png"
+                  alt="Josh Tech Fabrics"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <a
+                    href="https://sammy001md.pythonanywhere.com/"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+                <div class="pc-tag-badge">Django</div>
               </div>
-            </div>
-            <div class="pc-body">
-              <h4>Jumia Clone</h4>
-              <p>Nigerian eCommerce giant clone — full product listings and navigation UI.</p>
-              <div class="pc-tech"><span>HTML</span><span>CSS</span><span>Bootstrap</span></div>
-            </div>
-          </article>
-
-          <article class="project-card reveal-item extra-project" data-cat="web">
-            <div class="pc-thumb">
-              <img src="./images/flickr.png" alt="Flickr Clone" onerror="this.parentElement.classList.add('thumb-empty')">
-              <div class="pc-overlay">
-                <a href="https://samflickr.vercel.app/" target="_blank" rel="noopener" class="pc-btn">
-                  <i class="fas fa-external-link-alt"></i> Live Site
-                </a>
+              <div class="pc-body">
+                <h4>Josh Tech Fabrics</h4>
+                <p>
+                  Full-featured eCommerce platform — category pages, admin
+                  product uploads, cart system, and order management.
+                </p>
+                <div class="pc-tech">
+                  <span>Django</span><span>Python</span><span>HTML/CSS</span
+                  ><span>JS</span>
+                </div>
               </div>
-            </div>
-            <div class="pc-body">
-              <h4>Flickr Clone</h4>
-              <p>Photo carousel and gallery platform for browsing and sharing images.</p>
-              <div class="pc-tech"><span>HTML</span><span>CSS</span><span>Bootstrap</span></div>
-            </div>
-          </article>
+            </article>
+            
 
-          <article class="project-card reveal-item extra-project" data-cat="web">
-            <div class="pc-thumb">
-              <img src="./images/19.05.2025_09.14.19_REC.png" alt="Festiva Live" onerror="this.parentElement.classList.add('thumb-empty')">
-              <div class="pc-overlay">
-                <a href="https://my-festava-live-ass.vercel.app/" target="_blank" rel="noopener" class="pc-btn">
-                  <i class="fas fa-external-link-alt"></i> Live Site
-                </a>
+            <article class="project-card reveal-item" data-cat="web">
+              <div class="pc-thumb">
+                <img
+                  src="./images/adix.png"
+                  alt="Adix Collection"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <a
+                    href="https://adix-website.vercel.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+                <div class="pc-tag-badge">Bootstrap</div>
               </div>
-            </div>
-            <div class="pc-body">
-              <h4>Festiva Live</h4>
-              <p>Live events and music festival showcase platform.</p>
-              <div class="pc-tech"><span>HTML</span><span>CSS</span></div>
-            </div>
-          </article>
-
-          <article class="project-card reveal-item extra-project" data-cat="web">
-            <div class="pc-thumb">
-              <img src="./images/05.09.2025_17.04.57_REC.png" alt="YouTube Clone" onerror="this.parentElement.classList.add('thumb-empty')">
-              <div class="pc-overlay">
-                <span class="pc-btn"><i class="fab fa-youtube"></i> YouTube Clone</span>
+              <div class="pc-body">
+                <h4>Adix Collection</h4>
+                <p>
+                  Fashion eCommerce storefront — clothing, accessories, bags,
+                  perfumes with elegant responsive UI.
+                </p>
+                <div class="pc-tech">
+                  <span>HTML</span><span>CSS</span><span>Bootstrap</span>
+                </div>
               </div>
-            </div>
-            <div class="pc-body">
-              <h4>YouTube Clone</h4>
-              <p>Video platform UI clone — browse, search, and video card layout.</p>
-              <div class="pc-tech"><span>HTML</span><span>CSS</span><span>Bootstrap</span></div>
-            </div>
-          </article>
+            </article>
 
-          <article class="project-card reveal-item extra-project" data-cat="web">
-            <div class="pc-thumb">
-              <img src="./images/05.09.2025_17.08.06_REC.png" alt="Piggyvest Clone" onerror="this.parentElement.classList.add('thumb-empty')">
-              <div class="pc-overlay">
-                <span class="pc-btn"><i class="fas fa-piggy-bank"></i> Piggyvest Clone</span>
+            <article
+              class="project-card reveal-item"
+              data-cat="web"
+            >
+              <div class="pc-thumb">
+                <img src="./images/equilibrium_massage.png" alt="" />
+                <div class="pc-overlay">
+                  <a
+                    href="https://equilibrium-massage.vercel.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+                <div class="pc-tag-badge">Business Site</div>
               </div>
-            </div>
-            <div class="pc-body">
-              <h4>Piggyvest Clone</h4>
-              <p>Digital savings and investment banking platform UI.</p>
-              <div class="pc-tech"><span>HTML</span><span>CSS</span><span>Bootstrap</span></div>
-            </div>
-          </article>
-
-
-
-
-        </div>
-
-        <div class="projects-toggle-row">
-          <button class="btn btn-ghost" id="toggleProjects">
-            Show More <i class="fas fa-chevron-down"></i>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ── CONTACT ───────────────────────── -->
-    <section id="contact" class="section section-contact">
-      <div class="section-container">
-        <div class="section-tag">04 · Contact</div>
-        <h2 class="section-heading">Let's <span class="c-accent">Connect</span></h2>
-        <p class="contact-sub">Open to freelance projects, data science opportunities, and creative collaborations.</p>
-
-        <div class="contact-grid">
-
-          <form class="contact-form reveal-item" action="https://formsubmit.co/samueltoluwani169@gmail.com" method="POST">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_next" id="formNext" value="thank_you.html">
-
-            <div class="cf-row">
-              <div class="cf-group">
-                <label>Name</label>
-                <input type="text" name="name" placeholder="Your name" required>
+              <div class="pc-body">
+                <h4>equilibrium-massage</h4>
+                <p>Professional service website for Equilibrium Massage.</p>
+                <div class="pc-tech">
+                  <span>Frontend</span><span>Vercel</span
+                  ><span>Business Website</span>
+                </div>
               </div>
-              <div class="cf-group">
-                <label>Email</label>
-                <input type="email" name="email" placeholder="your@email.com" required>
+            </article>
+
+            <article
+              class="project-card reveal-item"
+              data-cat="web"
+            >
+              <div class="pc-thumb">
+                <img src="./images/handyman.png" alt="" />
+                <div class="pc-overlay">
+                  <a
+                    href="https://v0-handyman-birmingham-website.vercel.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                  <!-- <span class="pc-btn"><i class="fas fa-clock"></i> No Production Deployment</span> -->
+                </div>
+                <div class="pc-tag-badge">v0 Prototype</div>
               </div>
-            </div>
-            <div class="cf-group">
-              <label>Subject</label>
-              <input type="text" name="subject" placeholder="What's this about?">
-            </div>
-            <div class="cf-group">
-              <label>Message</label>
-              <textarea name="message" rows="5" placeholder="Tell me about your project or idea..." required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary btn-full">
-              Send Message <i class="fas fa-paper-plane"></i>
+              <div class="pc-body">
+                <h4>handyman-birmingham-website</h4>
+                <p>
+                  Prototype build for a handyman service website in Birmingham.
+                </p>
+                <div class="pc-tech">
+                  <span>v0</span><span>Prototype</span><span>Web Design</span>
+                </div>
+              </div>
+            </article>
+
+
+            
+
+            <article class="project-card reveal-item" data-cat="design">
+              <div class="pc-thumb">
+                <img
+                  src="./images/just starting.png"
+                  alt="Visual design work"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <span class="pc-btn"
+                    ><i class="fas fa-palette"></i> Design Work</span
+                  >
+                </div>
+                <div class="pc-tag-badge">Visuals</div>
+              </div>
+              <div class="pc-body">
+                <h4>Product Mockup Design</h4>
+                <p>
+                  Clean product presentation mockups with careful lighting,
+                  composition, and brand-consistent styling.
+                </p>
+                <div class="pc-tech">
+                  <span>Product Design</span><span>Mockups</span
+                  ><span>Branding</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-item" data-cat="design">
+              <div class="pc-thumb">
+                <img
+                  src="./images/20241113_170018.png"
+                  alt="Visual design work"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <span class="pc-btn"
+                    ><i class="fas fa-palette"></i> Design Work</span
+                  >
+                </div>
+                <div class="pc-tag-badge">Visuals</div>
+              </div>
+              <div class="pc-body">
+                <h4>Digital Art & Illustration</h4>
+                <p>
+                  Bold, attention-grabbing illustration work crafted for
+                  storytelling, brand awareness, and social content.
+                </p>
+                <div class="pc-tech">
+                  <span>Illustration</span><span>Campaign Design</span
+                  ><span>Digital Art</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-item" data-cat="design">
+              <div class="pc-thumb">
+                <img
+                  src="./images/24.03.2025_09.02.13_REC.png"
+                  alt="Graphics and layout concept"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <span class="pc-btn"
+                    ><i class="fas fa-palette"></i> Graphic Design</span
+                  >
+                </div>
+                <div class="pc-tag-badge">Layout</div>
+              </div>
+              <div class="pc-body">
+                <h4>Print & Digital Layouts</h4>
+                <p>
+                  Thoughtful compositions for flyers, announcements, and
+                  promotional materials with strong hierarchy.
+                </p>
+                <div class="pc-tech">
+                  <span>Layout</span><span>Flyer Design</span
+                  ><span>Brand Assets</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-item" data-cat="data">
+              <div class="pc-thumb thumb-empty thumb-data">
+                <div class="data-viz-art">
+                  <i class="fas fa-chart-pie"></i>
+                  <div class="dviz-bars">
+                    <div style="--h: 65%"></div>
+                    <div style="--h: 88%"></div>
+                    <div style="--h: 50%"></div>
+                    <div style="--h: 75%"></div>
+                    <div style="--h: 92%"></div>
+                  </div>
+                </div>
+                <div class="pc-overlay">
+                  <span class="pc-btn"
+                    ><i class="fas fa-database"></i> Backend Project</span
+                  >
+                </div>
+                <div class="pc-tag-badge">Flask</div>
+              </div>
+              <div class="pc-body">
+                <h4>Cooperative Management System</h4>
+                <p>
+                  Full-stack platform managing members, loans, savings,
+                  repayments — admin dashboard with data analytics.
+                </p>
+                <div class="pc-tech">
+                  <span>Flask</span><span>MySQL</span><span>Python</span
+                  ><span>HTML</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-item" data-cat="web">
+              <div class="pc-thumb">
+                <img
+                  src="./images/samstack.png"
+                  alt="Samstack"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <a
+                    href="https://samstack.vercel.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+                <div class="pc-tag-badge">Bootstrap</div>
+              </div>
+              <div class="pc-body">
+                <h4>Samstack</h4>
+                <p>
+                  Premium tech solutions landing page — responsive design,
+                  service showcase, contact integration.
+                </p>
+                <div class="pc-tech">
+                  <span>HTML</span><span>CSS</span><span>Bootstrap</span
+                  ><span>Formsubmit</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-item" data-cat="data">
+              <div class="pc-thumb thumb-bi">
+                <img
+                  src="./images/powerbi-project.png"
+                  alt="Power BI Sales Analytics"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <a
+                    href="https://github.com/sammy001-cmd/My-powerBi-project"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fab fa-github"></i> View Code
+                  </a>
+                </div>
+                <div class="pc-tag-badge">Power BI</div>
+              </div>
+              <div class="pc-body">
+                <h4>Power BI Sales Analytics</h4>
+                <p>
+                  End-to-end Power BI project — cleaning, transforming, and
+                  visualizing raw sales data into an interactive business
+                  intelligence dashboard.
+                </p>
+                <div class="pc-tech">
+                  <span>Power BI</span><span>Data Cleaning</span
+                  ><span>DAX</span>
+                </div>
+              </div>
+            </article>
+
+            
+
+            <!-- Extra (toggle) -->
+            <article
+              class="project-card reveal-item extra-project"
+              data-cat="web"
+            >
+              <div class="pc-thumb">
+                <img src="./images/equilibrium_massage.png" alt="" />
+                <div class="pc-overlay">
+                  <a
+                    href="https://equilibrium-massage.vercel.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+                <div class="pc-tag-badge">Business Site</div>
+              </div>
+              <div class="pc-body">
+                <h4>equilibrium-massage</h4>
+                <p>Professional service website for Equilibrium Massage.</p>
+                <div class="pc-tech">
+                  <span>Frontend</span><span>Vercel</span
+                  ><span>Business Website</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal-item extra-project"
+              data-cat="web"
+            >
+              <div class="pc-thumb">
+                <img src="./images/handyman.png" alt="" />
+                <div class="pc-overlay">
+                  <a
+                    href="https://v0-handyman-birmingham-website.vercel.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                  <!-- <span class="pc-btn"><i class="fas fa-clock"></i> No Production Deployment</span> -->
+                </div>
+                <div class="pc-tag-badge">v0 Prototype</div>
+              </div>
+              <div class="pc-body">
+                <h4>handyman-birmingham-website</h4>
+                <p>
+                  Prototype build for a handyman service website in Birmingham.
+                </p>
+                <div class="pc-tech">
+                  <span>v0</span><span>Prototype</span><span>Web Design</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal-item extra-project"
+              data-cat="web"
+            >
+              <div class="pc-thumb">
+                <img
+                  src="./images/i.png"
+                  alt="SLA Clone"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <a
+                    href="https://second-test-beta.vercel.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+              </div>
+              <div class="pc-body">
+                <h4>SLA Clone</h4>
+                <p>
+                  Responsive live coding test — She Leads Africa landing page
+                  clone.
+                </p>
+                <div class="pc-tech">
+                  <span>HTML</span><span>CSS</span><span>Bootstrap</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-item extra-project" data-cat="data">
+              <div class="pc-thumb thumb-bi">
+                <img
+                  src="./images/loan-prediction.png"
+                  alt="Loan Prediction Model"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <a
+                    href="https://github.com/sammy001-cmd/streamlit_loan_model"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fab fa-github"></i> View Code
+                  </a>
+                </div>
+                <div class="pc-tag-badge">ML · Streamlit</div>
+              </div>
+              <div class="pc-body">
+                <h4>Loan Prediction Model</h4>
+                <p>
+                  A classification model that predicts loan approval
+                  likelihood from applicant data, wrapped in an interactive
+                  Streamlit app for real-time predictions.
+                </p>
+                <div class="pc-tech">
+                  <span>Python</span><span>Streamlit</span
+                  ><span>Scikit-learn</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal-item extra-project"
+              data-cat="web"
+            >
+              <div class="pc-thumb">
+                <img src="./images/nsche_quiz.png" alt="" />
+                <div class="pc-overlay">
+                  <a
+                    href="https://nschequiz.vercel.app"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+                <div class="pc-tag-badge">Web App</div>
+              </div>
+              <div class="pc-body">
+                <h4>nsche_quiz_2026</h4>
+                <p>Quiz platform deployment for the 2026 NSCHE edition.</p>
+                <div class="pc-tech">
+                  <span>JavaScript</span><span>Vercel</span
+                  ><span>Quiz App</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal-item extra-project"
+              data-cat="web"
+            >
+              <div class="pc-thumb">
+                <img
+                  src="./images/j.png"
+                  alt="Jumia Clone"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <a
+                    href="https://my-jumia-website.vercel.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+              </div>
+              <div class="pc-body">
+                <h4>Jumia Clone</h4>
+                <p>
+                  Nigerian eCommerce giant clone — full product listings and
+                  navigation UI.
+                </p>
+                <div class="pc-tech">
+                  <span>HTML</span><span>CSS</span><span>Bootstrap</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal-item extra-project"
+              data-cat="web"
+            >
+              <div class="pc-thumb">
+                <img
+                  src="./images/flickr.png"
+                  alt="Flickr Clone"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <a
+                    href="https://samflickr.vercel.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+              </div>
+              <div class="pc-body">
+                <h4>Flickr Clone</h4>
+                <p>
+                  Photo carousel and gallery platform for browsing and sharing
+                  images.
+                </p>
+                <div class="pc-tech">
+                  <span>HTML</span><span>CSS</span><span>Bootstrap</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal-item extra-project"
+              data-cat="web"
+            >
+              <div class="pc-thumb">
+                <img
+                  src="./images/19.05.2025_09.14.19_REC.png"
+                  alt="Festiva Live"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <a
+                    href="https://my-festava-live-ass.vercel.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+              </div>
+              <div class="pc-body">
+                <h4>Festiva Live</h4>
+                <p>Live events and music festival showcase platform.</p>
+                <div class="pc-tech"><span>HTML</span><span>CSS</span></div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-item extra-project" data-cat="design">
+              <div class="pc-thumb">
+                <img
+                  src="./images/18.03.2025_15.26.01_REC.png"
+                  alt="Branding and flyer design"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <span class="pc-btn"
+                    ><i class="fas fa-palette"></i> Graphic Design</span
+                  >
+                </div>
+                <div class="pc-tag-badge">Branding</div>
+              </div>
+              <div class="pc-body">
+                <h4>Brand Identity Concepts</h4>
+                <p>
+                  Clean and modern branding visuals for social campaigns,
+                  posters, and digital promotions.
+                </p>
+                <div class="pc-tech">
+                  <span>Branding</span><span>Poster Design</span
+                  ><span>Social Media</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-item extra-project" data-cat="design">
+              <div class="pc-thumb">
+                <img
+                  src="./images/19.05.2025_09.18.22_REC.png"
+                  alt="Visual design work"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <span class="pc-btn"
+                    ><i class="fas fa-palette"></i> Design Work</span
+                  >
+                </div>
+                <div class="pc-tag-badge">Visuals</div>
+              </div>
+              <div class="pc-body">
+                <h4>Creative Visual Campaigns</h4>
+                <p>
+                  Bold, attention-grabbing design pieces crafted for
+                  storytelling and brand awareness.
+                </p>
+                <div class="pc-tech">
+                  <span>Illustration</span><span>Campaign Design</span
+                  ><span>Digital Art</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal-item extra-project"
+              data-cat="web"
+            >
+              <div class="pc-thumb">
+                <img
+                  src="./images/05.09.2025_17.04.57_REC.png"
+                  alt="YouTube Clone"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <span class="pc-btn"
+                    ><i class="fab fa-youtube"></i> YouTube Clone</span
+                  >
+                </div>
+              </div>
+              <div class="pc-body">
+                <h4>YouTube Clone</h4>
+                <p>
+                  Video platform UI clone — browse, search, and video card
+                  layout.
+                </p>
+                <div class="pc-tech">
+                  <span>HTML</span><span>CSS</span><span>Bootstrap</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal-item extra-project"
+              data-cat="web"
+            >
+              <div class="pc-thumb">
+                <img
+                  src="./images/05.09.2025_17.08.06_REC.png"
+                  alt="Piggyvest Clone"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <span class="pc-btn"
+                    ><i class="fas fa-piggy-bank"></i> Piggyvest Clone</span
+                  >
+                </div>
+              </div>
+              <div class="pc-body">
+                <h4>Piggyvest Clone</h4>
+                <p>Digital savings and investment banking platform UI.</p>
+                <div class="pc-tech">
+                  <span>HTML</span><span>CSS</span><span>Bootstrap</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="projects-toggle-row">
+            <button class="btn btn-ghost" id="toggleProjects">
+              Show More <i class="fas fa-chevron-down"></i>
             </button>
-          </form>
+          </div>
+        </div>
+      </section>
 
-          <div class="contact-sidebar reveal-item">
-            <div class="avail-badge">
-              <div class="avail-dot"></div>
-              Available for new projects
-            </div>
-            <p class="contact-bio">
-              Whether you need a machine learning model, a data dashboard,
-              a full-stack web app, or sharp visual design — I'm ready to
-              deliver work that exceeds expectations.
-            </p>
-            <div class="social-row">
-              <a href="https://www.facebook.com/profile.php?id=100084670006794" target="_blank" class="soc-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
-              <a href="mailto:samueltoluwani169@gmail.com" class="soc-btn" title="Email"><i class="fas fa-envelope"></i></a>
-              <a href="https://github.com/sammy001-cmd" target="_blank" class="soc-btn" title="GitHub"><i class="fab fa-github"></i></a>
-              <a href="https://linkedin.com/in/oladipupo-samuel-2b44b737b" target="_blank" class="soc-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-              <a href="https://wa.me/2348089088952" target="_blank" class="soc-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
-              <a href="https://www.instagram.com/horlardipupo.toluwani" target="_blank" class="soc-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
-            </div>
-            <div class="contact-details">
-              <div class="cd-item"><i class="fas fa-envelope"></i><span>samueltoluwani169@gmail.com</span></div>
-              <div class="cd-item"><i class="fab fa-whatsapp"></i><span>+234 808 908 8952</span></div>
-              <div class="cd-item"><i class="fas fa-map-marker-alt"></i><span>Nigeria 🇳🇬</span></div>
+      <!-- ── CONTACT ───────────────────────── -->
+      <section id="contact" class="section section-contact">
+        <div class="section-container">
+          <div class="section-tag">04 · Contact</div>
+          <h2 class="section-heading">
+            Let's <span class="c-accent">Connect</span>
+          </h2>
+          <p class="contact-sub">
+            Open to freelance projects, data science opportunities, and creative
+            collaborations.
+          </p>
+
+          <div class="contact-grid">
+            <form
+              class="contact-form reveal-item"
+              action="https://formsubmit.co/samueltoluwani169@gmail.com"
+              method="POST"
+            >
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_template" value="table" />
+              <input
+                type="hidden"
+                name="_next"
+                id="formNext"
+                value="thank_you.html"
+              />
+
+              <div class="cf-row">
+                <div class="cf-group">
+                  <label>Name</label>
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Your name"
+                    required
+                  />
+                </div>
+                <div class="cf-group">
+                  <label>Email</label>
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="your@email.com"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="cf-group">
+                <label>Subject</label>
+                <input
+                  type="text"
+                  name="subject"
+                  placeholder="What's this about?"
+                />
+              </div>
+              <div class="cf-group">
+                <label>Message</label>
+                <textarea
+                  name="message"
+                  rows="5"
+                  placeholder="Tell me about your project or idea..."
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">
+                Send Message <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+
+            <div class="contact-sidebar reveal-item">
+              <div class="avail-badge">
+                <div class="avail-dot"></div>
+                Available for new projects
+              </div>
+              <p class="contact-bio">
+                Whether you need a machine learning model, a data dashboard, a
+                full-stack web app, or sharp visual design — I'm ready to
+                deliver work that exceeds expectations.
+              </p>
+              <div class="social-row">
+                <a
+                  href="https://www.facebook.com/profile.php?id=100084670006794"
+                  target="_blank"
+                  class="soc-btn"
+                  title="Facebook"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a
+                  href="mailto:samueltoluwani169@gmail.com"
+                  class="soc-btn"
+                  title="Email"
+                  ><i class="fas fa-envelope"></i
+                ></a>
+                <a
+                  href="https://github.com/sammy001-cmd"
+                  target="_blank"
+                  class="soc-btn"
+                  title="GitHub"
+                  ><i class="fab fa-github"></i
+                ></a>
+                <a
+                  href="https://linkedin.com/in/oladipupo-samuel-2b44b737b"
+                  target="_blank"
+                  class="soc-btn"
+                  title="LinkedIn"
+                  ><i class="fab fa-linkedin-in"></i
+                ></a>
+                <a
+                  href="https://wa.me/2348089088952"
+                  target="_blank"
+                  class="soc-btn"
+                  title="WhatsApp"
+                  ><i class="fab fa-whatsapp"></i
+                ></a>
+                <a
+                  href="https://www.instagram.com/horlardipupo.toluwani"
+                  target="_blank"
+                  class="soc-btn"
+                  title="Instagram"
+                  ><i class="fab fa-instagram"></i
+                ></a>
+              </div>
+              <div class="contact-details">
+                <div class="cd-item">
+                  <i class="fas fa-envelope"></i
+                  ><span>samueltoluwani169@gmail.com</span>
+                </div>
+                <div class="cd-item">
+                  <i class="fab fa-whatsapp"></i><span>+234 808 908 8952</span>
+                </div>
+                <div class="cd-item">
+                  <i class="fas fa-map-marker-alt"></i><span>Nigeria 🇳🇬</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
+    <!-- /main -->
 
-  </main><!-- /main -->
-
-  <!-- ═══════════════════════════════════════
-       FOOTER
+    <!-- ═══════════════════════════════════════
+       AI CHATBOT WIDGET
   ═══════════════════════════════════════ -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <p>© <span id="footerYear"></span> Oladipupo Samuel. Crafted with code & passion.</p>
-      <div class="footer-nav">
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+    <div id="chatWidget" class="chat-widget">
+      <button id="chatToggle" class="chat-toggle" aria-label="Open chat">
+        <i class="fas fa-comment-dots chat-toggle-icon-open"></i>
+        <i class="fas fa-times chat-toggle-icon-close"></i>
+        <span class="chat-toggle-pulse"></span>
+      </button>
+
+      <div id="chatPanel" class="chat-panel">
+        <div class="chat-header">
+          <div class="chat-header-info">
+            <div class="chat-avatar"><i class="fas fa-robot"></i></div>
+            <div>
+              <p class="chat-title">Sammy's Assistant</p>
+              <p class="chat-status"><span class="chat-status-dot"></span>Ask me about Sammy</p>
+            </div>
+          </div>
+          <button id="chatClose" class="chat-close" aria-label="Close chat">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <div id="chatMessages" class="chat-messages"></div>
+
+        <div class="chat-quick-replies" id="chatQuickReplies"></div>
+
+        <form id="chatForm" class="chat-input-row">
+          <input
+            type="text"
+            id="chatInput"
+            placeholder="Ask about projects, skills, contact..."
+            autocomplete="off"
+          />
+          <button type="submit" class="chat-send" aria-label="Send">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </form>
       </div>
     </div>
-  </footer>
 
-  <script>
-    // Ensure FormSubmit _next uses a full URL so the service can redirect back
-    (function(){
-      try {
-        var next = document.getElementById('formNext');
-        if (!next) return;
-        // baseUrl = current location up to last '/'
-        var baseUrl = window.location.href.replace(/\/[^\/]*$/, '/');
-        next.value = baseUrl + 'thank_you.html';
-      } catch (e) { /* noop */ }
-    })();
-  </script>
-  <script src="script.js"></script>
-</body>
+    <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>
+          © <span id="footerYear"></span> Oladipupo Samuel. Crafted with code &
+          passion.
+        </p>
+        <div class="footer-nav">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Ensure FormSubmit _next uses a full URL so the service can redirect back
+      (function () {
+        try {
+          var next = document.getElementById("formNext");
+          if (!next) return;
+          // baseUrl = current location up to last '/'
+          var baseUrl = window.location.href.replace(/\/[^\/]*$/, "/");
+          next.value = baseUrl + "thank_you.html";
+        } catch (e) {
+          /* noop */
+        }
+      })();
+    </script>
+    <script src="script.js"></script>
+    <script src="chatbot.js"></script>
+  </body>
+</html>    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+                <div class="pc-tag-badge">Business Site</div>
+              </div>
+              <div class="pc-body">
+                <h4>equilibrium-massage</h4>
+                <p>Professional service website for Equilibrium Massage.</p>
+                <div class="pc-tech">
+                  <span>Frontend</span><span>Vercel</span
+                  ><span>Business Website</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal-item extra-project"
+              data-cat="web"
+            >
+              <div class="pc-thumb">
+                <img src="./images/handyman.png" alt="" />
+                <div class="pc-overlay">
+                  <a
+                    href="https://v0-handyman-birmingham-website.vercel.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                  <!-- <span class="pc-btn"><i class="fas fa-clock"></i> No Production Deployment</span> -->
+                </div>
+                <div class="pc-tag-badge">v0 Prototype</div>
+              </div>
+              <div class="pc-body">
+                <h4>handyman-birmingham-website</h4>
+                <p>
+                  Prototype build for a handyman service website in Birmingham.
+                </p>
+                <div class="pc-tech">
+                  <span>v0</span><span>Prototype</span><span>Web Design</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal-item extra-project"
+              data-cat="web"
+            >
+              <div class="pc-thumb">
+                <img
+                  src="./images/i.png"
+                  alt="SLA Clone"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <a
+                    href="https://second-test-beta.vercel.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+              </div>
+              <div class="pc-body">
+                <h4>SLA Clone</h4>
+                <p>
+                  Responsive live coding test — She Leads Africa landing page
+                  clone.
+                </p>
+                <div class="pc-tech">
+                  <span>HTML</span><span>CSS</span><span>Bootstrap</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-item extra-project" data-cat="data">
+              <div class="pc-thumb thumb-bi">
+                <img
+                  src="./images/loan-prediction.png"
+                  alt="Loan Prediction Model"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <a
+                    href="https://github.com/sammy001-cmd/streamlit_loan_model"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fab fa-github"></i> View Code
+                  </a>
+                </div>
+                <div class="pc-tag-badge">ML · Streamlit</div>
+              </div>
+              <div class="pc-body">
+                <h4>Loan Prediction Model</h4>
+                <p>
+                  A classification model that predicts loan approval
+                  likelihood from applicant data, wrapped in an interactive
+                  Streamlit app for real-time predictions.
+                </p>
+                <div class="pc-tech">
+                  <span>Python</span><span>Streamlit</span
+                  ><span>Scikit-learn</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal-item extra-project"
+              data-cat="web"
+            >
+              <div class="pc-thumb">
+                <img src="./images/nsche_quiz.png" alt="" />
+                <div class="pc-overlay">
+                  <a
+                    href="https://nschequiz.vercel.app"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+                <div class="pc-tag-badge">Web App</div>
+              </div>
+              <div class="pc-body">
+                <h4>nsche_quiz_2026</h4>
+                <p>Quiz platform deployment for the 2026 NSCHE edition.</p>
+                <div class="pc-tech">
+                  <span>JavaScript</span><span>Vercel</span
+                  ><span>Quiz App</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal-item extra-project"
+              data-cat="web"
+            >
+              <div class="pc-thumb">
+                <img
+                  src="./images/j.png"
+                  alt="Jumia Clone"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <a
+                    href="https://my-jumia-website.vercel.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+              </div>
+              <div class="pc-body">
+                <h4>Jumia Clone</h4>
+                <p>
+                  Nigerian eCommerce giant clone — full product listings and
+                  navigation UI.
+                </p>
+                <div class="pc-tech">
+                  <span>HTML</span><span>CSS</span><span>Bootstrap</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal-item extra-project"
+              data-cat="web"
+            >
+              <div class="pc-thumb">
+                <img
+                  src="./images/flickr.png"
+                  alt="Flickr Clone"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <a
+                    href="https://samflickr.vercel.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+              </div>
+              <div class="pc-body">
+                <h4>Flickr Clone</h4>
+                <p>
+                  Photo carousel and gallery platform for browsing and sharing
+                  images.
+                </p>
+                <div class="pc-tech">
+                  <span>HTML</span><span>CSS</span><span>Bootstrap</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal-item extra-project"
+              data-cat="web"
+            >
+              <div class="pc-thumb">
+                <img
+                  src="./images/19.05.2025_09.14.19_REC.png"
+                  alt="Festiva Live"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <a
+                    href="https://my-festava-live-ass.vercel.app/"
+                    target="_blank"
+                    rel="noopener"
+                    class="pc-btn"
+                  >
+                    <i class="fas fa-external-link-alt"></i> Live Site
+                  </a>
+                </div>
+              </div>
+              <div class="pc-body">
+                <h4>Festiva Live</h4>
+                <p>Live events and music festival showcase platform.</p>
+                <div class="pc-tech"><span>HTML</span><span>CSS</span></div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-item extra-project" data-cat="design">
+              <div class="pc-thumb">
+                <img
+                  src="./images/18.03.2025_15.26.01_REC.png"
+                  alt="Branding and flyer design"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <span class="pc-btn"
+                    ><i class="fas fa-palette"></i> Graphic Design</span
+                  >
+                </div>
+                <div class="pc-tag-badge">Branding</div>
+              </div>
+              <div class="pc-body">
+                <h4>Brand Identity Concepts</h4>
+                <p>
+                  Clean and modern branding visuals for social campaigns,
+                  posters, and digital promotions.
+                </p>
+                <div class="pc-tech">
+                  <span>Branding</span><span>Poster Design</span
+                  ><span>Social Media</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-item extra-project" data-cat="design">
+              <div class="pc-thumb">
+                <img
+                  src="./images/19.05.2025_09.18.22_REC.png"
+                  alt="Visual design work"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <span class="pc-btn"
+                    ><i class="fas fa-palette"></i> Design Work</span
+                  >
+                </div>
+                <div class="pc-tag-badge">Visuals</div>
+              </div>
+              <div class="pc-body">
+                <h4>Creative Visual Campaigns</h4>
+                <p>
+                  Bold, attention-grabbing design pieces crafted for
+                  storytelling and brand awareness.
+                </p>
+                <div class="pc-tech">
+                  <span>Illustration</span><span>Campaign Design</span
+                  ><span>Digital Art</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal-item extra-project"
+              data-cat="web"
+            >
+              <div class="pc-thumb">
+                <img
+                  src="./images/05.09.2025_17.04.57_REC.png"
+                  alt="YouTube Clone"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <span class="pc-btn"
+                    ><i class="fab fa-youtube"></i> YouTube Clone</span
+                  >
+                </div>
+              </div>
+              <div class="pc-body">
+                <h4>YouTube Clone</h4>
+                <p>
+                  Video platform UI clone — browse, search, and video card
+                  layout.
+                </p>
+                <div class="pc-tech">
+                  <span>HTML</span><span>CSS</span><span>Bootstrap</span>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="project-card reveal-item extra-project"
+              data-cat="web"
+            >
+              <div class="pc-thumb">
+                <img
+                  src="./images/05.09.2025_17.08.06_REC.png"
+                  alt="Piggyvest Clone"
+                  onerror="this.parentElement.classList.add('thumb-empty')"
+                />
+                <div class="pc-overlay">
+                  <span class="pc-btn"
+                    ><i class="fas fa-piggy-bank"></i> Piggyvest Clone</span
+                  >
+                </div>
+              </div>
+              <div class="pc-body">
+                <h4>Piggyvest Clone</h4>
+                <p>Digital savings and investment banking platform UI.</p>
+                <div class="pc-tech">
+                  <span>HTML</span><span>CSS</span><span>Bootstrap</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="projects-toggle-row">
+            <button class="btn btn-ghost" id="toggleProjects">
+              Show More <i class="fas fa-chevron-down"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── CONTACT ───────────────────────── -->
+      <section id="contact" class="section section-contact">
+        <div class="section-container">
+          <div class="section-tag">04 · Contact</div>
+          <h2 class="section-heading">
+            Let's <span class="c-accent">Connect</span>
+          </h2>
+          <p class="contact-sub">
+            Open to freelance projects, data science opportunities, and creative
+            collaborations.
+          </p>
+
+          <div class="contact-grid">
+            <form
+              class="contact-form reveal-item"
+              action="https://formsubmit.co/samueltoluwani169@gmail.com"
+              method="POST"
+            >
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_template" value="table" />
+              <input
+                type="hidden"
+                name="_next"
+                id="formNext"
+                value="thank_you.html"
+              />
+
+              <div class="cf-row">
+                <div class="cf-group">
+                  <label>Name</label>
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Your name"
+                    required
+                  />
+                </div>
+                <div class="cf-group">
+                  <label>Email</label>
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="your@email.com"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="cf-group">
+                <label>Subject</label>
+                <input
+                  type="text"
+                  name="subject"
+                  placeholder="What's this about?"
+                />
+              </div>
+              <div class="cf-group">
+                <label>Message</label>
+                <textarea
+                  name="message"
+                  rows="5"
+                  placeholder="Tell me about your project or idea..."
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">
+                Send Message <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+
+            <div class="contact-sidebar reveal-item">
+              <div class="avail-badge">
+                <div class="avail-dot"></div>
+                Available for new projects
+              </div>
+              <p class="contact-bio">
+                Whether you need a machine learning model, a data dashboard, a
+                full-stack web app, or sharp visual design — I'm ready to
+                deliver work that exceeds expectations.
+              </p>
+              <div class="social-row">
+                <a
+                  href="https://www.facebook.com/profile.php?id=100084670006794"
+                  target="_blank"
+                  class="soc-btn"
+                  title="Facebook"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a
+                  href="mailto:samueltoluwani169@gmail.com"
+                  class="soc-btn"
+                  title="Email"
+                  ><i class="fas fa-envelope"></i
+                ></a>
+                <a
+                  href="https://github.com/sammy001-cmd"
+                  target="_blank"
+                  class="soc-btn"
+                  title="GitHub"
+                  ><i class="fab fa-github"></i
+                ></a>
+                <a
+                  href="https://linkedin.com/in/oladipupo-samuel-2b44b737b"
+                  target="_blank"
+                  class="soc-btn"
+                  title="LinkedIn"
+                  ><i class="fab fa-linkedin-in"></i
+                ></a>
+                <a
+                  href="https://wa.me/2348089088952"
+                  target="_blank"
+                  class="soc-btn"
+                  title="WhatsApp"
+                  ><i class="fab fa-whatsapp"></i
+                ></a>
+                <a
+                  href="https://www.instagram.com/horlardipupo.toluwani"
+                  target="_blank"
+                  class="soc-btn"
+                  title="Instagram"
+                  ><i class="fab fa-instagram"></i
+                ></a>
+              </div>
+              <div class="contact-details">
+                <div class="cd-item">
+                  <i class="fas fa-envelope"></i
+                  ><span>samueltoluwani169@gmail.com</span>
+                </div>
+                <div class="cd-item">
+                  <i class="fab fa-whatsapp"></i><span>+234 808 908 8952</span>
+                </div>
+                <div class="cd-item">
+                  <i class="fas fa-map-marker-alt"></i><span>Nigeria 🇳🇬</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- /main -->
+
+    <!-- ═══════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════ -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>
+          © <span id="footerYear"></span> Oladipupo Samuel. Crafted with code &
+          passion.
+        </p>
+        <div class="footer-nav">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Ensure FormSubmit _next uses a full URL so the service can redirect back
+      (function () {
+        try {
+          var next = document.getElementById("formNext");
+          if (!next) return;
+          // baseUrl = current location up to last '/'
+          var baseUrl = window.location.href.replace(/\/[^\/]*$/, "/");
+          next.value = baseUrl + "thank_you.html";
+        } catch (e) {
+          /* noop */
+        }
+      })();
+    </script>
+    <script src="script.js"></script>
+  </body>
 </html>
