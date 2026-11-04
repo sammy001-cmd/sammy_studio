@@ -126,9 +126,9 @@
 
   const QUICK_REPLIES = [
     "What is MyNaijaDiet?",
-    "What are your skills?",
-    "How can I contact you?",
-    "Are you available for hire?",
+    "What are sammy skills?",
+    "How can I contact sammy?",
+    "is sammy available for hire?",
   ];
 
   const FALLBACK =
